@@ -1,10 +1,10 @@
 # Coding standards
-- bias for simplicity and readability
-- prefer functional programming patterns
-- use meaningful variable and function names
-- keep functions small and focused on a single task
-- avoid side effects in functions
+- Bias for simplicity and readability.
+- Prefer functional patterns, meaningful names and small functions with one job.
+- Avoid side effects where practical.
 
-# Javascript
-- all code should be in strict mode
-- all javascript should be in script.js
+# This project
+- TypeScript in strict mode, under `src/`. No UI framework.
+- A frame must depend only on time, settings, analysis and image. Never on earlier frames, the clock or `Math.random()`. Export relies on this.
+- Each look is one file in `src/render/modes/`. Read colours from the palette so every scheme works.
+- Run `npm test`, `npm run build` and `npm run test:browser` before opening a pull request.

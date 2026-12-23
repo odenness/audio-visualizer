@@ -1,200 +1,89 @@
-# Audio Visualizer for YouTube - Enhanced Version
+<div align="center">
 
-A comprehensive web-based audio visualizer designed for creating engaging YouTube content with real-time audio analysis and extensive customization options.
+<img src="docs/images/hero.webp" width="960" alt="Audio Visualizer. Drop in a song. Get a music video. The title sits over seven moving visuals.">
 
-## 🎯 Overview
+### Turn any song into an MP4 for YouTube, Shorts, TikTok or Instagram.
 
-This is a professional-grade audio visualizer built with vanilla JavaScript, HTML5 Canvas, and the Web Audio API. It's specifically designed for content creators who need high-quality audio visualizations for their YouTube videos, podcasts, and social media content.
+**Free. No sign-up. Your music and pictures never leave your computer.**
 
-## ✨ Key Features
+[![Open the app](https://img.shields.io/badge/Open_the_app-ff006e?style=for-the-badge)](https://odenness.github.io/audio-visualizer/)
 
-- **Multi-format audio support**: MP3, WAV, OGG, M4A
-- **10+ visualization modes**: Classic bars, mirror bars, radial, particles, spiral, and more
-- **Flexible aspect ratios**: 16:9, 21:9, 4:3, 1:1, 9:16, custom dimensions
-- **Advanced color schemes**: Rainbow spectrum, gradients, custom colors, monochrome
-- **Background image overlay** with opacity and scaling controls
-- **Real-time audio analysis** using Web Audio API
-- **Responsive design** with fullscreen support
-- **Perfect for screen recording** and content creation
+![Export up to 4K at 60 fps](https://img.shields.io/badge/export-up_to_4K_60_fps-00b8c4)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![WebGL 2](https://img.shields.io/badge/WebGL-2-990000?logo=webgl&logoColor=white)
 
-## 🏗️ Project Structure
+</div>
 
-```
-c:\_source\visualiser\audio-visualizer\
-├── index.html          # Main HTML structure and layout
-├── styles.css          # Complete CSS styling and theming
-├── script.js           # Core JavaScript functionality and audio processing
-├── README.md           # This documentation file
-└── .vscode/
-    └── launch.json     # VS Code debugging configuration
-```
+## Seven looks, all driven by your song
 
-## 📁 File Details
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/nebula.webp" width="400" alt="Glowing green and violet clouds swirling"><br><b>Nebula</b><br>Clouds of colour that swell with the music</td>
+    <td align="center" width="50%"><img src="docs/images/tunnel.webp" width="400" alt="Flying down a tunnel of lit blue panels"><br><b>Tunnel</b><br>Fly through panels lit by the song</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/terrain.webp" width="400" alt="Pink and orange ridge lines scrolling to the horizon"><br><b>Terrain</b><br>The last few moments of sound as a landscape</td>
+    <td align="center"><img src="docs/images/particles.webp" width="400" alt="Rainbow dots streaming outwards"><br><b>Particles</b><br>A star field that surges with the track</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/mirror.webp" width="400" alt="Rounded bars mirrored above and below a centre line"><br><b>Mirror bars</b><br>Bass on the left, treble on the right</td>
+    <td align="center"><img src="docs/images/radial.webp" width="400" alt="Bars radiating from a ring"><br><b>Radial</b><br>The whole spectrum wrapped around a ring</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/images/waveform.webp" width="400" alt="A glowing line tracing the sound wave"><br><b>Waveform</b><br>The actual shape of the sound</td>
+  </tr>
+</table>
 
-### `index.html`
-- Clean HTML structure with semantic markup
-- Control panels for user interaction
-- Canvas element for visualization rendering
-- External file references for CSS and JavaScript
-- Comprehensive documentation comments
+Every clip here was drawn by the app from its built-in demo tune. Each look works with every colour scheme.
 
-### `styles.css`
-- Dark theme with gradient backgrounds
-- Glass morphism effects for control panels
-- Responsive layout with flexbox
-- Modern UI elements with hover effects
-- Canvas positioning and aspect ratio controls
+## Make a video in three steps
 
-### `script.js`
-- `AudioVisualizer` class with complete functionality
-- Web Audio API integration for real-time analysis
-- Multiple visualization rendering methods
-- Event handling for user controls
-- Color management and visual effects system
+1. **Drop in a song.** MP3, WAV, M4A, OGG and FLAC work, up to 30 minutes.
+2. **Make it yours.** Pick a look and colours, then add a background picture, title and artist.
+3. **Select Export MP4.** Choose the shape, resolution and frame rate first.
 
-### `.vscode/launch.json`
-- Browser debugging configuration
-- Live Server integration support
-- Local file debugging settings
+![The app showing the Terrain look, with playback below and controls for look, colour and text on the right](docs/images/app.webp)
 
-## 🎨 Visualization Modes
+## Why the exports look so clean
 
-| Mode | Description |
-|------|-------------|
-| **Classic Bars** | Traditional frequency bars |
-| **Mirror Bars** ⭐ | Symmetric bars with glow effects (recommended) |
-| **Center Bars** | Bars expanding from center |
-| **Radial Bars** | Circular frequency display |
-| **Wave Bars** | Animated wave motion |
-| **Stacked Bars** | Multi-layered segments |
-| **Circular** | Circular waveform |
-| **Waveform** | Traditional oscilloscope view |
-| **Particles** | Dynamic particle system |
-| **Spiral** | Spiral frequency pattern |
+- **Exact resolution.** Choose 720p, 1080p or 4K, at 30 or 60 fps.
+- **No dropped frames.** Each frame is drawn and encoded in turn, not recorded from the screen.
+- **What you preview is what you get.** The preview and the export share the same drawing code.
+- **Ready for each platform.** Export in 16:9, 9:16, 1:1, 4:3, 21:9 or a custom size.
+- **Colours from your artwork.** Match the visuals to your background picture.
 
-## 🎨 Color Schemes
+## Good to know
 
-- **Rainbow Spectrum**: Dynamic HSL color cycling
-- **Custom Colors**: User-defined color palette
-- **Two-Color Gradient**: Linear interpolation between colors
-- **Monochrome**: Single hue with varying brightness
-- **Quick Presets**: Neon, Ocean, Sunset, Cyberpunk themes
+**Browser support.** Use Chrome or Edge to export. The preview works in any browser with WebGL 2. If a browser can't create MP4 files, the page says so.
 
-## 📺 Aspect Ratio Support
+**Shortcuts.** <kbd>Space</kbd> plays and pauses, <kbd>←</kbd> and <kbd>→</kbd> skip 5 seconds, and <kbd>H</kbd> hides the controls.
 
-- **Fullscreen**: Full browser window
-- **16:9 (1920x1080)**: Standard YouTube format
-- **21:9**: Ultrawide format
-- **4:3**: Classic TV format
-- **1:1**: Square format (Instagram)
-- **9:16**: Vertical format (TikTok, Stories)
-- **Custom**: User-defined dimensions
+**Flashing.** Beat flashes are limited to three a second, and **Reduce flashing** softens them further. This is a precaution, not a certified photosensitivity test.
 
-## 🛠️ Technical Architecture
+## Develop
 
-### Core Technologies
-- **HTML5 Canvas**: High-performance rendering
-- **Web Audio API**: Real-time frequency analysis
-- **CSS3**: Modern UI styling with animations
-- **Vanilla JavaScript**: No external dependencies
+Needs Node 22.12 or later, and Google Chrome for the browser tests.
 
-### Key Classes and Functions
-
-#### `AudioVisualizer` Class
-```javascript
-// Main application class
-class AudioVisualizer {
-    constructor()           // Initialize components
-    setupCanvas()          // Canvas configuration
-    setupEventListeners()  // UI event handling
-    loadAudio(file)        // Audio file processing
-    play()                 // Start playback and visualization
-    draw()                 // Main rendering loop
-    // ... visualization methods
-}
+```sh
+npm install
+npm run dev            # local site with live reload
+npm test               # audio analysis and settings
+npm run test:browser   # drawing, interface and real MP4 exports
+npm run build          # type-check, then build to dist/
+npm run site           # update the published copy in site/
 ```
 
-#### Core Methods
-- **Canvas Management**: `setupCanvas()`, `updateCanvasSize()`
-- **Audio Processing**: `loadAudio()`, `play()`, `pause()`
-- **Visualization**: `draw()`, `getSampledData()`, various `draw*()` methods
-- **Color Management**: `getColor()`, `hexToRgb()`
-- **Background**: `loadBackground()`, `clearBackground()`
+| Folder | Purpose |
+| --- | --- |
+| `src/audio` | Decoding, playback, frequency bands and beat detection |
+| `src/render` | WebGL 2 drawing, with one file per look in `modes/` |
+| `src/export` | The worker that draws and encodes the MP4 |
+| `src/ui` | Controls, export panel and styles |
 
-## 🚀 Usage Instructions
+The whole song is analysed first. After that, any frame can be drawn from its time alone, which is why the export matches the preview. To add a look, create a file in `src/render/modes/`, then list it in `modes/index.ts` and in `MODES` in `src/settings.ts`.
 
-1. **Load Audio File**
-   - Click "📁 Audio Controls" file input
-   - Select MP3, WAV, OGG, or M4A file
-   - Wait for "✓ Audio loaded" confirmation
+## Deploy
 
-2. **Customize Visualization**
-   - Choose visualization mode from dropdown
-   - Select color scheme and adjust colors
-   - Set aspect ratio for your target platform
-   - Adjust scale, sensitivity, and bar settings
+GitHub Pages publishes the `main` branch, and `index.html` sends visitors to the built copy in `site/`. After changing the app, run the tests and `npm run site`, then commit `site/` with your change.
 
-3. **Add Background** (Optional)
-   - Upload background image
-   - Adjust opacity and scale
-   - Use "Clear BG" to remove
-
-4. **Start Visualization**
-   - Click "Play" button
-   - Use screen recording software to capture
-   - Perfect for YouTube content creation
-
-## 🔧 Development Setup
-
-### Prerequisites
-- Modern web browser (Chrome, Firefox, Edge)
-- VS Code (recommended)
-- Live Server extension (for development)
-
-### Running Locally
-1. Clone or download the project
-2. Open in VS Code
-3. Install Live Server extension
-4. Right-click `index.html` → "Open with Live Server"
-5. Or use F5 with the provided launch configuration
-
-### Debugging
-- Use browser developer tools for debugging
-- Check console for audio loading issues
-- Network tab for file loading problems
-
-## 🎬 Content Creation Tips
-
-### For YouTube Videos
-- Use 16:9 aspect ratio (1920x1080)
-- Mirror Bars mode works well for most content
-- Rainbow or custom color schemes for brand consistency
-- Scale visualizer to fit with other video elements
-
-### For Social Media
-- **Instagram**: 1:1 square format
-- **TikTok**: 9:16 vertical format
-- **Stories**: 9:16 vertical format
-- Particle or circular modes work well for short content
-
-### Screen Recording
-- Use OBS Studio, Camtasia, or similar software
-- Record at 60fps for smooth animations
-- Ensure audio is properly synced
-- Consider adding your logo as background image
-
-## 🤝 Contributing
-
-This is an open-source project. Feel free to:
-- Report bugs or issues
-- Suggest new visualization modes
-- Improve performance or add features
-- Submit pull requests
-
-## 📄 License
-
-This project is designed for content creators and educational purposes. Feel free to use and modify for your creative projects.
-
----
-
-**Created for content creators who need professional audio visualizations for their YouTube videos, podcasts, and social media content.**
+MP4 files are written with [Mediabunny](https://mediabunny.dev) (MPL-2.0).
