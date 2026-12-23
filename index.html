@@ -1,362 +1,163 @@
-<!--
-================================================================================
-AUDIO VISUALIZER FOR YOUTUBE - Enhanced Version
-================================================================================
-
-FUNCTIONALITY SUMMARY:
-This is a comprehensive web-based audio visualizer designed for creating engaging 
-YouTube content. It provides real-time audio analysis and visualization with 
-extensive customization options.
-
-KEY FEATURES:
-• Multi-format audio support (MP3, WAV, OGG, M4A)
-• 10+ visualization modes (bars, circular, particles, spiral, etc.)
-• Flexible aspect ratio support (16:9, 21:9, 4:3, 1:1, 9:16, custom)
-• Advanced color schemes (rainbow, gradient, custom, monochrome)
-• Background image overlay with opacity/scaling controls
-• Real-time audio analysis using Web Audio API
-• Responsive design with fullscreen support
-• Perfect for screen recording and content creation
-
-VISUALIZATION MODES:
-• Classic Bars - Traditional frequency bars
-• Mirror Bars - Symmetric bars with glow effects
-• Center Bars - Bars expanding from center
-• Radial Bars - Circular frequency display
-• Wave Bars - Animated wave motion
-• Stacked Bars - Multi-layered segments
-• Circular - Circular waveform
-• Waveform - Traditional oscilloscope view
-• Particles - Dynamic particle system
-• Spiral - Spiral frequency pattern
-
-TECHNICAL ARCHITECTURE:
-• HTML5 Canvas for high-performance rendering
-• Web Audio API for real-time frequency analysis
-• CSS3 for modern UI styling
-• Vanilla JavaScript (no external dependencies)
-• Responsive design with aspect ratio controls
-
-USAGE:
-1. Upload audio file using file input
-2. Customize visualization settings in control panels
-3. Click Play to start visualization
-4. Use screen recording software to capture output
-5. Perfect dimensions for YouTube content creation
-
-Created for content creators who need professional audio visualizations
-for their YouTube videos, podcasts, and social media content.
-================================================================================
--->
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Audio Visualizer for YouTube - Enhanced</title>
-    
-    <!-- External CSS file for all styling -->
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a song into an MP4 visual for YouTube and social video. Everything runs in your browser.">
+  <meta name="color-scheme" content="dark">
+  <title>Audio Visualizer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23ffb84d' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M5 13v6M12 7v18M19 11v10M26 4v24'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/ui/styles.css">
 </head>
 <body>
-    <!-- 
-    ================================================================================
-    HTML STRUCTURE SECTION
-    ================================================================================
-    Main application layout with:
-    - Full-screen visualizer container
-    - Canvas element for rendering
-    - Control panels for user interaction
-    - Audio element for playback
-    ================================================================================
-    -->
-    
-    <!-- Main visualizer container -->
-    <div id="visualizer">
-        <!-- Canvas for audio visualization rendering -->
-        <canvas id="canvas"></canvas>
-        
-        <!-- Control panels for user interaction -->
-        <div class="controls">
-            <!-- ===== AUDIO FILE LOADING AND PLAYBACK CONTROLS ===== -->
-            <div class="control-group">
-                <h4>📁 Audio Controls</h4>
-                <!-- File input for audio upload - accepts multiple audio formats -->
-                <input type="file" id="audioFile" accept="audio/*,.mp3,.wav,.ogg,.m4a">
-                <!-- Playback control buttons - disabled until audio is loaded -->
-                <button id="playBtn" disabled>Play</button>
-                <button id="pauseBtn" disabled>Pause</button>
-            </div>
-
-            <!-- ===== VIDEO RECORDING CONTROLS ===== -->
-            <div class="control-group">
-                <h4>🎥 Video Recording</h4>
-                <!-- Recording quality selection -->
-                <label>Quality:</label>
-                <select id="recordingQuality">
-                    <option value="1080p">1080p (Recommended)</option>
-                    <option value="720p">720p</option>
-                    <option value="4K">4K (High Quality)</option>
-                    <option value="custom">Custom Bitrate</option>
-                </select>
-                
-                <!-- Custom bitrate input - hidden by default -->
-                <div id="customBitrate" style="display: none; margin-top: 10px;">
-                    <div class="slider-group">
-                        <label>Video Bitrate (Mbps):</label>
-                        <input type="range" id="videoBitrate" min="2" max="50" step="1" value="8">
-                        <span id="bitrateValue">8 Mbps</span>
-                    </div>
-                    <div class="slider-group">
-                        <label>Audio Bitrate (kbps):</label>
-                        <input type="range" id="audioBitrate" min="128" max="320" step="32" value="192">
-                        <span id="audioBitrateValue">192 kbps</span>
-                    </div>
-                </div>
-                
-                <!-- Recording controls -->
-                <button id="recordBtn" disabled>🔴 Start Recording</button>
-                <button id="stopRecordBtn" disabled style="display: none;">⏹️ Stop Recording</button>
-                
-                <!-- Recording status -->
-                <div id="recordingStatus" style="margin-top: 10px; font-size: 11px; color: rgba(255,255,255,0.7);">
-                    Ready to record
-                </div>
-                
-                <!-- Format selection -->
-                <label style="margin-top: 10px;">Output Format:</label>
-                <select id="outputFormat">
-                    <option value="webm">WebM (Recommended)</option>
-                    <option value="mp4">MP4 (if supported)</option>
-                </select>
-            </div>
-            <!-- ===== BACKGROUND IMAGE CONTROLS ===== -->
-            <div class="control-group">
-                <h4>🖼️ Background image</h4>
-                <!-- Background image file input -->
-                <input type="file" id="backgroundImage" accept="image/*" style="font-size: 12px; padding: 5px;">
-                <button id="clearBg">Clear BG</button>
-                
-                <!-- Background opacity control -->
-                <div class="slider-group">
-                    <label>BG Opacity:</label>
-                    <input type="range" id="bgOpacity" min="0.1" max="1" step="0.1" value="0.7">
-                    <span id="opacityValue">0.7</span>
-                </div>
-                
-                <!-- Background scaling control -->
-                <div class="slider-group">
-                    <label>BG Scale:</label>
-                    <input type="range" id="bgScale" min="0.5" max="2" step="0.1" value="1">
-                    <span id="bgScaleValue">1.0x</span>
-                </div>
-            </div>
-            <!-- ===== VISUALIZATION MODE SELECTION ===== -->
-            <div class="control-group">
-                <h4>🎨 Visualization</h4>
-                <label>Mode:</label>
-                <!-- Dropdown for selecting visualization type -->
-                <select id="visualMode">
-                    <option value="bars">Classic Bars</option>
-                    <option value="bars_mirror">Mirror Bars ⭐</option> <!-- Default/recommended -->
-                    <option value="bars_center">Center Bars</option>
-                    <option value="bars_radial">Radial Bars</option>
-                    <option value="bars_wave">Wave Bars</option>
-                    <option value="bars_stacked">Stacked Bars</option>
-                    <option value="circle">Circular</option>
-                    <option value="waveform">Waveform</option>
-                    <option value="particles">Particles</option>
-                    <option value="spiral">Spiral</option>
-                </select>
-            </div>
-
-            <!-- ===== COLOR SCHEME AND STYLING CONTROLS ===== -->
-            <div class="control-group">
-                <h4>🎨 Color Scheme</h4>
-                <label>Color Mode:</label>
-                <!-- Color mode selection dropdown -->
-                <select id="colorMode">
-                    <option value="rainbow">Rainbow Spectrum</option>
-                    <option value="custom">Custom Colors</option>
-                    <option value="gradient">Two-Color Gradient</option>
-                    <option value="monochrome">Monochrome</option>
-                    <option value="imageMatched">Image Matched</option>
-                </select>
-                
-                <!-- Custom color picker section - hidden by default -->
-                <div id="customColors" style="display: none;">
-                    <label>Primary:</label>
-                    <input type="color" id="color1" value="#ff6b6b">
-                    <label>Secondary:</label>
-                    <input type="color" id="color2" value="#4ecdc4">
-                    <label>Accent:</label>
-                    <input type="color" id="color3" value="#45b7d1">
-                </div>
-
-                <!-- Quick color preset buttons -->
-                <div class="color-preset">
-                    <button class="preset-btn" onclick="setColorPreset('neon')">Neon</button>
-                    <button class="preset-btn" onclick="setColorPreset('ocean')">Ocean</button>
-                    <button class="preset-btn" onclick="setColorPreset('sunset')">Sunset</button>
-                    <button class="preset-btn" onclick="setColorPreset('cyberpunk')">Cyber</button>
-                </div>
-            </div>
-
-            <!-- ===== SIZE, SCALE, AND SENSITIVITY CONTROLS ===== -->
-            <div class="control-group">
-                <h4>📏 Size & Scale</h4>
-                <!-- Overall visualizer scaling -->
-                <div class="slider-group">
-                    <label>Visualizer Scale:</label>
-                    <input type="range" id="visualizerScale" min="0.3" max="2" step="0.1" value="1">
-                    <span id="scaleValue">1.0x</span>
-                </div>
-                
-                <!-- Audio sensitivity/responsiveness -->
-                <div class="slider-group">
-                    <label>Bar Sensitivity:</label>
-                    <input type="range" id="sensitivity" min="0.5" max="3" step="0.1" value="1">
-                    <span id="sensitivityValue">1.0x</span>
-                </div>
-                
-                <!-- Bar width/thickness control -->
-                <div class="slider-group">
-                    <label>Bar Thickness:</label>
-                    <input type="range" id="barThickness" min="0.2" max="3" step="0.1" value="1">
-                    <span id="thicknessValue">1.0x</span>
-                </div>
-                
-                <!-- Number of frequency bars to display -->
-                <div class="slider-group">
-                    <label>Bar Count:</label>
-                    <input type="range" id="barCount" min="32" max="512" step="16" value="256">
-                    <span id="barCountValue">256</span>
-                </div>
-            </div>
-            
-            <!-- ===== ASPECT RATIO AND RESOLUTION CONTROLS ===== -->
-            <div class="control-group">
-                <h4>📺 Aspect Ratio</h4>
-                <!-- Aspect ratio selection for different content types -->
-                <select id="aspectRatio">
-                    <option value="fullscreen">Fullscreen</option>
-                    <option value="16:9">16:9 (1920x1080)</option> <!-- Standard YouTube -->
-                    <option value="21:9">21:9 (Ultrawide)</option>
-                    <option value="4:3">4:3 (Classic)</option>
-                    <option value="1:1">1:1 (Square)</option> <!-- Instagram -->
-                    <option value="9:16">9:16 (Vertical/Mobile)</option> <!-- TikTok, Stories -->
-                    <option value="custom">Custom</option>
-                </select>
-                
-                <!-- Custom dimension inputs - shown only when custom is selected -->
-                <div id="customAspect" style="display: none; margin-top: 10px;">
-                    <div class="slider-group">
-                        <label>Width:</label>
-                        <input type="number" id="customWidth" value="1920" min="320" max="3840" style="width: 80px; padding: 5px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 3px;">
-                        <label style="margin-left: 10px;">Height:</label>
-                        <input type="number" id="customHeight" value="1080" min="240" max="2160" style="width: 80px; padding: 5px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 3px;">
-                    </div>
-                </div>
-                
-                <!-- UI Transparency control -->
-                <div class="slider-group" style="margin-top: 10px;">
-                    <label>UI Transparency:</label>
-                    <input type="range" id="uiTransparency" min="0" max="0.99" step="0.05" value="0">
-                    <span id="transparencyValue">0%</span>
-                </div>
-                
-                <!-- Current resolution display -->
-                <div style="margin-top: 10px; font-size: 11px; color: rgba(255,255,255,0.7);">
-                    Current: <span id="currentResolution">Fullscreen</span>
-                </div>
-            </div>
-            
-            
+  <div class="app" id="app">
+    <main class="stage" id="stage">
+      <canvas id="canvas" role="img" aria-label="Audio visual preview"></canvas>
+      <section class="welcome" id="welcome">
+        <h1>Turn a song into a video</h1>
+        <p>Drop in a track, pick a look and export an MP4. Your files stay on this computer.</p>
+        <div class="welcome-actions">
+          <button type="button" class="primary" data-action="open-audio">Choose a song</button>
+          <button type="button" data-action="demo">Try the demo tune</button>
         </div>
+      </section>
+      <p class="notice" id="notice" role="alert" hidden></p>
+      <div class="drop-hint" aria-hidden="true">Drop a song or a picture</div>
+    </main>
 
-        <!-- ===== INFORMATION DISPLAY PANEL ===== -->
-        <!-- Bottom-right info panel with usage instructions and status -->
-        <div class="info">
-            <div>Upload an audio file to start visualizing</div>
-            <div>Supported formats: MP3, WAV, OGG, M4A</div>
-            <div>Perfect for screen recording for YouTube videos</div>
-        </div>
+    <div class="transport" role="group" aria-label="Playback">
+      <button type="button" class="play" id="play" disabled aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M7 4.5v15l12.5-7.5z"/><path class="icon-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+      <span class="time" id="elapsed">0:00</span>
+      <input type="range" id="seek" min="0" max="1" step="0.01" value="0" disabled aria-label="Position in song">
+      <span class="time" id="duration">0:00</span>
+      <label class="volume">Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="1"></label>
+      <button type="button" id="toggle-panel" aria-expanded="true" aria-controls="panel">Hide controls</button>
     </div>
 
-    <!-- Hidden audio element for playback -->
-    <audio id="audio" style="display: none;"></audio>
+    <aside class="panel" id="panel" aria-label="Controls">
+      <form id="controls">
+        <section>
+          <h2>Song</h2>
+          <p class="file" id="track-name">No song loaded</p>
+          <button type="button" data-action="open-audio">Choose a song</button>
+          <input type="file" id="audio-file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
+        </section>
 
-    <!-- External JavaScript file for all functionality -->
-    <script src="script.js"></script>
+        <section>
+          <h2 id="look-heading">Look</h2>
+          <div class="modes" id="modes" role="radiogroup" aria-labelledby="look-heading"></div>
+          <label class="slider">Size <input type="range" name="scale" step="0.05"><output></output></label>
+          <label class="slider">Reaction <input type="range" name="sensitivity" step="0.05"><output></output></label>
+          <label class="slider">Thickness <input type="range" name="thickness" step="0.05"><output></output></label>
+          <label class="slider" data-modes="mirror radial">Bars <input type="range" name="barCount" step="1"><output></output></label>
+          <label class="slider">Glow <input type="range" name="glow" step="0.05"><output></output></label>
+          <label class="check"><input type="checkbox" name="reduceFlashing"> Reduce flashing</label>
+        </section>
 
-    <style>
-        /* ===== CONSISTENT WIDTH FOR ALL CONTROL GROUPS ===== */
-        .control-group {
-            background: rgba(0,0,0,0.8);
-            padding: 15px;
-            margin: 0; /* Remove vertical gap between control groups */
-            border-radius: 8px;
-            border-left: 3px solid rgba(255,255,255,0.3);
-            width: 350px; /* Fixed width for all control groups */
-            box-sizing: border-box; /* Include padding in width calculation */
-        }
-        
-        /* Ensure controls container doesn't restrict width */
-        .controls {
-            width: auto;
-            min-width: 370px; /* Slightly larger than control groups for padding */
-        }
-        
-        /* Make sure all input elements fit within the fixed width */
-        .control-group input[type="range"] {
-            flex: 1;
-            max-width: 120px;
-        }
-        
-        .control-group select {
-            width: 100%;
-            max-width: 200px;
-        }
-        
-        .control-group input[type="file"] {
-            width: 100%;
-            max-width: 250px;
-        }
-        
-        /* Ensure custom dimension inputs don't overflow */
-        #customAspect input {
-            width: 70px !important;
-        }
-        
-        /* ===== INFO PANEL STYLING ===== */
-        /* Bottom-right information display */
-        .info {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            color: rgba(255,255,255,0.7);
-            background: rgba(0,0,0,0.5);
-            padding: 10px;
-            border-radius: 5px;
-            font-size: 12px;
-        }
+        <section>
+          <h2>Colour</h2>
+          <label class="row">Scheme
+            <select name="scheme">
+              <option value="custom">Three colours</option>
+              <option value="gradient">Two-colour gradient</option>
+              <option value="mono">One colour</option>
+              <option value="rainbow">Rainbow</option>
+              <option value="image">From background picture</option>
+            </select>
+          </label>
+          <p class="hint" id="image-hint" hidden>Add a background picture to use its colours.</p>
+          <div class="swatches" id="swatches">
+            <input type="color" name="color1" aria-label="First colour">
+            <input type="color" name="color2" aria-label="Second colour">
+            <input type="color" name="color3" aria-label="Third colour">
+          </div>
+          <div class="presets" role="group" aria-label="Colour presets">
+            <button type="button" data-preset="neon">Neon</button>
+            <button type="button" data-preset="ocean">Ocean</button>
+            <button type="button" data-preset="sunset">Sunset</button>
+            <button type="button" data-preset="cyberpunk">Cyberpunk</button>
+          </div>
+        </section>
 
-        /* ===== SLIDER GROUP LAYOUT ===== */
-        /* Horizontal layout for slider controls with labels and values */
-        .slider-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 5px 0;
-        }
+        <section>
+          <h2>Background</h2>
+          <div class="buttons">
+            <button type="button" data-action="open-image">Choose a picture</button>
+            <button type="button" data-action="clear-image" id="clear-image" hidden>Remove</button>
+          </div>
+          <input type="file" id="image-file" accept="image/*" hidden>
+          <div id="image-options" hidden>
+            <label class="row">Fit
+              <select name="fit">
+                <option value="cover">Fill the frame</option>
+                <option value="contain">Show all of it</option>
+              </select>
+            </label>
+            <label class="slider">Dim <input type="range" name="dim" step="0.05"><output></output></label>
+            <label class="slider">Zoom <input type="range" name="backgroundScale" step="0.05"><output></output></label>
+          </div>
+        </section>
 
-        /* Value display spans for sliders */
-        .slider-group span {
-            color: white;
-            font-size: 11px;
-            min-width: 30px; /* Consistent width for alignment */
-        }
-    </style>
+        <section>
+          <h2>Text</h2>
+          <label class="row">Title <input type="text" name="title" maxlength="120" autocomplete="off"></label>
+          <label class="row">Artist <input type="text" name="artist" maxlength="120" autocomplete="off"></label>
+          <label class="row">Position
+            <select name="textPosition">
+              <option value="bottom-left">Bottom left</option>
+              <option value="bottom-center">Bottom centre</option>
+              <option value="top-left">Top left</option>
+              <option value="center">Centre</option>
+            </select>
+          </label>
+        </section>
+
+        <section>
+          <h2>Video</h2>
+          <label class="row">Shape
+            <select name="aspect">
+              <option value="16:9">16:9 – YouTube</option>
+              <option value="9:16">9:16 – Shorts, TikTok, Reels</option>
+              <option value="1:1">1:1 – Square</option>
+              <option value="4:3">4:3 – Classic</option>
+              <option value="21:9">21:9 – Ultrawide</option>
+              <option value="custom">Custom size</option>
+            </select>
+          </label>
+          <div class="pair" id="custom-size" hidden>
+            <label>Width <input type="number" name="customWidth" step="2"></label>
+            <label>Height <input type="number" name="customHeight" step="2"></label>
+          </div>
+          <label class="row" id="quality-row">Resolution
+            <select name="quality">
+              <option value="720">720p</option>
+              <option value="1080">1080p</option>
+              <option value="2160">4K</option>
+            </select>
+          </label>
+          <label class="row">Frame rate
+            <select name="fps">
+              <option value="30">30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </label>
+        </section>
+      </form>
+
+      <div class="export">
+        <p class="hint" id="export-summary"></p>
+        <button type="button" class="primary" id="export" disabled>Export MP4</button>
+        <div id="export-progress" hidden>
+          <progress id="progress" max="1" value="0" aria-label="Export progress"></progress>
+          <div class="progress-row">
+            <span id="progress-text">Starting</span>
+            <button type="button" id="cancel">Cancel</button>
+          </div>
+        </div>
+        <p class="status" id="export-status" role="status"></p>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
