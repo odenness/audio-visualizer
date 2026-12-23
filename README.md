@@ -8,7 +8,6 @@
 
 [![Open the app](https://img.shields.io/badge/Open_the_app-ff006e?style=for-the-badge)](https://odenness.github.io/audio-visualizer/)
 
-[![Tests](https://github.com/odenness/audio-visualizer/actions/workflows/pages.yml/badge.svg)](https://github.com/odenness/audio-visualizer/actions/workflows/pages.yml)
 ![Export up to 4K at 60 fps](https://img.shields.io/badge/export-up_to_4K_60_fps-00b8c4)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![WebGL 2](https://img.shields.io/badge/WebGL-2-990000?logo=webgl&logoColor=white)
@@ -71,6 +70,7 @@ npm run dev            # local site with live reload
 npm test               # audio analysis and settings
 npm run test:browser   # drawing, interface and real MP4 exports
 npm run build          # type-check, then build to dist/
+npm run site           # update the published copy in site/
 ```
 
 | Folder | Purpose |
@@ -84,6 +84,6 @@ The whole song is analysed first. After that, any frame can be drawn from its ti
 
 ## Deploy
 
-Pushing to `main` runs the tests and publishes to GitHub Pages. In the repository settings, the Pages source must be **GitHub Actions**. The site has to be built first, so publishing straight from the branch won't work.
+GitHub Pages publishes the `main` branch, and `index.html` sends visitors to the built copy in `site/`. After changing the app, run the tests and `npm run site`, then commit `site/` with your change.
 
 MP4 files are written with [Mediabunny](https://mediabunny.dev) (MPL-2.0).
